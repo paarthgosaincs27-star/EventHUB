@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EVENTHUB | Event Management Software</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="EVENTHUB home">
+        <span class="brand-mark">EH</span>
+        <span>EVENTHUB</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#events">Events</a>
+        <a href="#register">Register</a>
+        <a href="#tickets">QR Tickets</a>
+        <a href="#contact">Contact</a>
+        <a href="#admin">Admin</a>
+      </nav>
+
+      <button class="btn btn-primary" id="openLogin" type="button">Login</button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <img class="hero-media" src="assets/eventhub-hero.png" alt="Event check-in with QR ticket scanning" />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Event operations, tickets, and communication in one place</p>
+          <h1>EVENTHUB</h1>
+          <p class="hero-copy">
+            Organize events, register attendees, issue QR-based tickets, and keep managers and customers connected before the doors open.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#register">Create Registration</a>
+            <a class="btn btn-secondary" href="#admin">View Admin Stats</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dashboard-section" id="events">
+        <div class="section-heading">
+          <p class="eyebrow">Event dashboard</p>
+          <h2>Manage every active event</h2>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="event-panel featured-event">
+            <div>
+              <p class="status-pill live">Live</p>
+              <h3>TechWave Summit 2026</h3>
+              <p class="muted">Bengaluru Convention Centre · 18 May 2026</p>
+            </div>
+            <div class="event-metrics">
+              <span><strong>1,284</strong> registered</span>
+              <span><strong>86%</strong> capacity</span>
+              <span><strong>312</strong> checked in</span>
+            </div>
+            <div class="progress-track" aria-label="TechWave Summit capacity">
+              <span style="width: 86%"></span>
+            </div>
+          </article>
+
+          <article class="event-panel">
+            <p class="status-pill planning">Planning</p>
+            <h3>Founder Mixer</h3>
+            <p class="muted">Rooftop Hall · 24 May 2026</p>
+            <div class="mini-stats">
+              <span>420 seats</span>
+              <span>74 VIP</span>
+            </div>
+          </article>
+
+          <article class="event-panel">
+            <p class="status-pill draft">Draft</p>
+            <h3>Design Leaders Forum</h3>
+            <p class="muted">Online + Studio Stage · 02 Jun 2026</p>
+            <div class="mini-stats">
+              <span>Hybrid</span>
+              <span>9 speakers</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section split-section" id="register">
+        <div class="section-heading">
+          <p class="eyebrow">Event registration model</p>
+          <h2>Register customers and generate ticket records</h2>
+          <p class="muted">
+            This sample form adds a customer registration to the ticket table and prepares a QR ticket preview.
+          </p>
+        </div>
+
+        <form class="registration-form" id="registrationForm">
+          <label>
+            Customer name
+            <input name="name" type="text" placeholder="Aarav Sharma" required />
+          </label>
+
+          <label>
+            Email address
+            <input name="email" type="email" placeholder="customer@example.com" required />
+          </label>
+
+          <label>
+            Event
+            <select name="event" required>
+              <option value="TechWave Summit 2026">TechWave Summit 2026</option>
+              <option value="Founder Mixer">Founder Mixer</option>
+              <option value="Design Leaders Forum">Design Leaders Forum</option>
+            </select>
+          </label>
+
+          <label>
+            Ticket type
+            <select name="ticketType" required>
+              <option value="General Access">General Access</option>
+              <option value="VIP Pass">VIP Pass</option>
+              <option value="Backstage">Backstage</option>
+            </select>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Register & Generate QR Ticket</button>
+          <p class="form-note" id="registrationStatus" role="status"></p>
+        </form>
+      </section>
+
+      <section class="section ticket-section" id="tickets">
+        <div class="section-heading">
+          <p class="eyebrow">QR tickets sampling</p>
+          <h2>Sample tickets issued by EVENTHUB</h2>
+        </div>
+
+        <div class="ticket-layout">
+          <article class="ticket-preview">
+            <div class="ticket-header">
+              <div>
+                <p class="eyebrow">Ticket</p>
+                <h3 id="ticketName">Mira Kapoor</h3>
+              </div>
+              <span class="ticket-type" id="ticketType">VIP Pass</span>
+            </div>
+            <div class="ticket-body">
+              <div class="qr-code" id="qrCode" aria-label="Sample QR ticket code"></div>
+              <div>
+                <p class="muted">Event</p>
+                <strong id="ticketEvent">TechWave Summit 2026</strong>
+                <p class="muted ticket-id" id="ticketId">EH-2605-1842</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Event</th>
+                  <th>Ticket</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="ticketTable">
+                <tr>
+                  <td>Mira Kapoor</td>
+                  <td>TechWave Summit 2026</td>
+                  <td>VIP Pass</td>
+                  <td><span class="status-pill live">Issued</span></td>
+                </tr>
+                <tr>
+                  <td>Rohan Mehta</td>
+                  <td>Founder Mixer</td>
+                  <td>General Access</td>
+                  <td><span class="status-pill planning">Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div class="section-heading">
+          <p class="eyebrow">Manager-customer contact</p>
+          <h2>Direct event communication</h2>
+        </div>
+
+        <div class="chat-shell">
+          <aside class="contact-list" aria-label="Contacts">
+            <button class="contact active" type="button">
+              <span>MS</span>
+              <span>
+                <strong>Meera Singh</strong>
+                <small>Event Manager</small>
+              </span>
+            </button>
+            <button class="contact" type="button">
+              <span>AK</span>
+              <span>
+                <strong>Aman Khanna</strong>
+                <small>Customer</small>
+              </span>
+            </button>
+          </aside>
+
+          <div class="chat-panel">
+            <div class="message manager">
+              <span>Manager</span>
+              <p>Your VIP QR ticket is ready. Please arrive 20 minutes before keynote check-in.</p>
+            </div>
+            <div class="message customer">
+              <span>Customer</span>
+              <p>Thanks. Can I update my company name on the badge?</p>
+            </div>
+            <form class="message-form" id="messageForm">
+              <input name="message" type="text" placeholder="Write a message..." required />
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section admin-section" id="admin">
+        <div class="section-heading">
+          <p class="eyebrow">Admin dashboard</p>
+          <h2>Statistics and event health</h2>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Total Events</span>
+            <strong id="statEvents">24</strong>
+            <p>+6 this month</p>
+          </article>
+          <article class="stat-card">
+            <span>Tickets Issued</span>
+            <strong id="statTickets">5,812</strong>
+            <p>92% delivery rate</p>
+          </article>
+          <article class="stat-card">
+            <span>Revenue</span>
+            <strong>Rs. 18.4L</strong>
+            <p>Across all active events</p>
+          </article>
+          <article class="stat-card">
+            <span>Messages</span>
+            <strong id="statMessages">1,048</strong>
+            <p>Avg response 4 min</p>
+          </article>
+        </div>
+
+        <div class="chart-panel">
+          <div class="bar-chart" aria-label="Ticket sales by event">
+            <span style="height: 68%"><em>TechWave</em></span>
+            <span style="height: 44%"><em>Mixer</em></span>
+            <span style="height: 53%"><em>Design</em></span>
+            <span style="height: 78%"><em>Expo</em></span>
+            <span style="height: 36%"><em>Launch</em></span>
+          </div>
+          <div class="admin-notes">
+            <h3>Operations overview</h3>
+            <p>Capacity, registration, ticket issue, and customer support metrics update as new records are added in this prototype.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="auth-modal" id="authModal">
+      <form method="dialog" class="auth-card" id="authForm">
+        <button class="close-btn" value="cancel" aria-label="Close login modal" type="submit">x</button>
+        <p class="eyebrow">Authentication</p>
+        <h2>Login to EVENTHUB</h2>
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button class="active" id="loginMode" type="button">Login</button>
+          <button id="registerMode" type="button">Register</button>
+        </div>
+        <label class="hidden" id="authNameField">
+          Name
+          <input name="loginName" type="text" placeholder="Your name" />
+        </label>
+        <label>
+          Email
+          <input name="loginEmail" type="email" placeholder="manager@eventhub.com" required />
+        </label>
+        <label>
+          Password
+          <input name="loginPassword" type="password" placeholder="Enter password" required />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" name="adminMode" />
+          Sign in as admin
+        </label>
+        <button class="btn btn-primary" value="default" type="submit">Authenticate</button>
+        <a class="btn google-btn" id="googleLogin" href="/api/auth/google">Continue with Google</a>
+        <p class="form-note" id="authStatus" role="status"></p>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
